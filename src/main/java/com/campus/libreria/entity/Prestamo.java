@@ -1,5 +1,6 @@
 package com.campus.libreria.entity;
 
+import com.campus.libreria.exception.PrestamoYaDevueltoException;
 import jakarta.persistence.*;
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -46,7 +47,7 @@ public class Prestamo {
 
     public void registrarDevolucion(LocalDate fecha, long multa){
         if(fechaDevolucion != null){
-            throw new IllegalStateException("Este libro ya fue devuelto");
+            throw new PrestamoYaDevueltoException("Este libro ya fue devuelto");
         }
 
         this.fechaDevolucion = fecha;
