@@ -34,6 +34,11 @@ Es el proyecto de práctica del curso de **Spring Boot** en Campuslands, constru
 
 ## Funciones
 
+<img src="docs/assets/features.svg" alt="Libros, préstamos, multas y errores" width="100%"/>
+
+<details>
+<summary><b>Ver todas las funciones</b></summary>
+
 - **CRUD de libros** con paginación (`page`, `size`) y respuesta `201 Created` con cabecera `Location` al crear.
 - **Préstamos:** un socio se lleva un libro disponible y la fecha límite queda a **14 días**.
 - **Devoluciones:** se calculan los días de retraso y la multa, y el libro vuelve a estar disponible.
@@ -42,6 +47,8 @@ Es el proyecto de práctica del curso de **Spring Boot** en Campuslands, constru
 - **Avisos** de préstamos por correo o por SMS, con dos implementaciones de la misma interfaz.
 - **Datos iniciales:** con la base vacía, al arrancar carga tres libros con sus autores, crea un socio de prueba y hace un préstamo y una devolución de ejemplo.
 - **Documentación interactiva** con springdoc-openapi y una colección de Postman en [`docs/`](docs/libreria.postman_collection.json).
+
+</details>
 
 ## Endpoints
 
@@ -91,6 +98,8 @@ POST /api/prestamos
 
 ## Reglas de negocio
 
+<img src="docs/assets/flow.svg" alt="Socio, préstamo, plazo de 14 días, devolución y multa" width="100%"/>
+
 | Regla | Detalle |
 |---|---|
 | Plazo del préstamo | 14 días desde la fecha del préstamo |
@@ -102,6 +111,13 @@ POST /api/prestamos
 La multa se elige con inyección de dependencias: `MultaEstandar` es la implementación `@Primary` y `MultaEstudiante` se pide con `@Qualifier`. La fecha de hoy sale de un bean `Clock` con la zona de Bogotá, así no depende de la zona del servidor.
 
 ## Arquitectura
+
+<img src="docs/assets/architecture.svg" alt="Cliente, Controller, Service, Repository y MySQL" width="100%"/>
+
+<img src="docs/assets/entities.svg" alt="Entidades Autor, Libro, Prestamo y Socio con sus relaciones" width="100%"/>
+
+<details>
+<summary><b>Ver los paquetes y las relaciones</b></summary>
 
 ```
 src/main/java/com/campus/libreria
@@ -122,6 +138,8 @@ src/main/java/com/campus/libreria
 | `Libro` | Pertenece a un `Autor`; el ISBN es único |
 | `Prestamo` | Une un `Libro` con un `Socio`, con fecha límite, devolución y multa |
 | `Socio` | Marca si es estudiante, lo que cambia la multa |
+
+</details>
 
 ## Instalación
 
